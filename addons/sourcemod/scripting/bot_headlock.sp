@@ -9,7 +9,7 @@ public Plugin myinfo =
     name = "单机 Bot 锁头",
     author = "OpenAI",
     description = "仅限单机 Bot 对局使用的锁头练习插件",
-    version = "1.5.0",
+    version = "1.5.1",
     url = ""
 };
 
@@ -56,7 +56,7 @@ public void OnPluginStart()
 
     g_CvarAutoEnable = CreateConVar(
         "sm_bot_headlock_auto_enable",
-        "1",
+        "0",
         "为唯一的真人玩家自动开启锁头。",
         FCVAR_NOTIFY,
         true,
@@ -111,7 +111,7 @@ public void OnPluginStart()
 
     g_CvarRecoilCompensation = CreateConVar(
         "sm_bot_headlock_recoil_compensation",
-        "1",
+        "0",
         "计算锁定角度时补偿 CS:GO 后坐力。",
         FCVAR_NOTIFY,
         true,
@@ -122,7 +122,7 @@ public void OnPluginStart()
 
     g_CvarRadarReveal = CreateConVar(
         "sm_bot_headlock_radar",
-        "1",
+        "0",
         "在雷达上持续显示墙后的敌方 Bot。",
         FCVAR_NOTIFY,
         true,
@@ -187,7 +187,7 @@ public void OnPluginStart()
 
     AutoExecConfig(true, "bot_headlock");
     CreateTimer(0.20, Timer_RadarReveal, _, TIMER_REPEAT);
-    LogMessage("Offline Bot Headlock v1.5.0 loaded.");
+    LogMessage("Offline Bot Headlock v1.5.1 loaded.");
 
     for (int client = 1; client <= MaxClients; client++)
     {
@@ -239,9 +239,9 @@ public void Event_PlayerSpawn(Event event, const char[] name, bool dontBroadcast
     if (!g_HasAnnounced[client])
     {
         g_HasAnnounced[client] = true;
-        PrintToChat(client, "\x04[锁头 1.5.0]\x01 已就绪，在聊天框输入 !botmenu 打开设置。");
-        PrintHintText(client, "锁头 1.5.0 已就绪\n输入 !botmenu 打开设置");
-        LogMessage("Auto-enabled for human client %N.", client);
+        PrintToChat(client, "\x04[锁头 1.5.1]\x01 已就绪，功能默认关闭；输入 !botmenu 打开设置。");
+        PrintHintText(client, "锁头 1.5.1 已就绪（默认关闭）\n输入 !botmenu 打开设置");
+        LogMessage("Initialized human client %N. Headlock enabled: %d.", client, g_HeadlockEnabled[client] ? 1 : 0);
     }
 }
 
@@ -541,7 +541,7 @@ void ShowBotLockMenu(int client)
     Format(
         title,
         sizeof(title),
-        "锁头 1.5 设置\n状态：%s | 范围：%s\n触发：%s | 扳机：%s",
+        "锁头 1.5.1 设置\n状态：%s | 范围：%s\n触发：%s | 扳机：%s",
         g_HeadlockEnabled[client] ? "开启" : "关闭",
         rangeName,
         modeName,
@@ -564,7 +564,7 @@ void ShowBotLockMenu(int client)
     Format(item, sizeof(item), "平滑度：%.1f", g_CvarSmooth.FloatValue);
     menu.AddItem("smooth", item);
 
-    Format(item, sizeof(item), "只锁定可见目标：%s", g_CvarVisibleOnly.BoolValue ? "开启" : "关闭");
+    Format(item, sizeof(item), "允许隔墙锁定：%s", g_CvarVisibleOnly.BoolValue ? "关闭" : "开启");
     menu.AddItem("visible", item);
 
     Format(item, sizeof(item), "雷达透视：%s", g_CvarRadarReveal.BoolValue ? "开启" : "关闭");
@@ -779,7 +779,7 @@ void PrintBotStatus(int client)
         g_CvarRadarReveal.BoolValue ? "开启" : "关闭",
         g_CvarTriggerEnable.BoolValue ? "开启" : "关闭"
     );
-    PrintToConsole(client, "[锁头] 仅可见目标：%d | 后坐力补偿：%d | 自动扳机延迟：%.2f 秒", g_CvarVisibleOnly.IntValue, g_CvarRecoilCompensation.IntValue, g_CvarTriggerDelay.FloatValue);
+    PrintToConsole(client, "[锁头] 允许隔墙锁定：%d | 后坐力补偿：%d | 自动扳机延迟：%.2f 秒", g_CvarVisibleOnly.BoolValue ? 0 : 1, g_CvarRecoilCompensation.IntValue, g_CvarTriggerDelay.FloatValue);
 }
 
 void GetRangeName(char[] buffer, int maxLength)

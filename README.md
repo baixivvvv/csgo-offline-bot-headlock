@@ -1,6 +1,6 @@
 # CS:GO 单机 Bot 锁头练习插件
 
-一个仅面向旧版 CS:GO（Source 1）本地 Bot 对局的 SourceMod 练习插件。当前版本：`1.5.0`。
+一个仅面向旧版 CS:GO（Source 1）本地 Bot 对局的 SourceMod 练习插件。当前版本：`1.5.1`。
 
 > 不支持 Counter-Strike 2。本插件拒绝专用服务器，并要求对局中恰好只有一名真人玩家；所有锁定与雷达目标必须是 Bot。
 
@@ -14,6 +14,7 @@
 - 自动扳机：准星真正指向可见的敌方 Bot 时自动开火，支持设置反应延迟。
 - 支持死亡竞赛重生和“队友也是敌人”模式。
 - 中文设置菜单、中文聊天提示及拼音指令。
+- 首次启动时锁头、雷达、自动扳机和后坐力补偿全部默认关闭，需要时再从菜单开启。
 
 ## 安全限制
 
@@ -41,7 +42,7 @@
    ```
 
 3. 完全重启 CS:GO，进入本地 Bot 对局。
-4. 出生时看到“锁头 1.5.0 已就绪”即表示加载成功。
+4. 出生时看到“锁头 1.5.1 已就绪（默认关闭）”即表示加载成功。
 
 ### 自行编译
 
@@ -94,13 +95,13 @@ spcomp.exe bot_headlock.sp -o../plugins/bot_headlock.smx
 | 配置项 | 默认值 | 说明 |
 | --- | ---: | --- |
 | `sm_bot_headlock_enable` | `1` | 插件总开关 |
-| `sm_bot_headlock_auto_enable` | `1` | 进入单人 Bot 对局时自动开启 |
+| `sm_bot_headlock_auto_enable` | `0` | 进入单人 Bot 对局时默认不自动开启 |
 | `sm_bot_headlock_fov` | `360` | 锁定范围，1–360° |
 | `sm_bot_headlock_smooth` | `1` | 平滑度，1 为瞬间锁定 |
 | `sm_bot_headlock_activation` | `1` | 0=自动辅助，1=左键，2=右键 |
 | `sm_bot_headlock_visible_only` | `1` | 只锁定直接可见的 Bot |
-| `sm_bot_headlock_recoil_compensation` | `1` | 后坐力补偿 |
-| `sm_bot_headlock_radar` | `1` | 雷达透视 |
+| `sm_bot_headlock_recoil_compensation` | `0` | 后坐力补偿，默认关闭 |
+| `sm_bot_headlock_radar` | `0` | 雷达透视，默认关闭 |
 | `sm_bot_headlock_manual_override_time` | `0.35` | 自动辅助模式的鼠标挣脱时间 |
 | `sm_bot_headlock_trigger` | `0` | 自动扳机开关，默认关闭 |
 | `sm_bot_headlock_trigger_delay` | `0.08` | 自动扳机反应延迟，单位为秒 |
